@@ -48,15 +48,15 @@ function getFilterParameters(filterName) {
         case 'midnight':
             return { mode: 'multiply', color: '#1E2A3A', opacity: 0.5 };
         case 'jakarta':
-            return { mode: 'screen', color: '#F0F0F0', opacity: 0.3 };
+            return { mode: 'screen', color: '#678ca2ff' };
         case 'grainy':
             return { mode: 'normal', color: '#000000', opacity: 0, addGrain: true };
         case 'gritty':
-            return { mode: 'luminosity', color: '#404040', opacity: 0.6, contrast: 60 };
+            return { mode: 'luminosity', color: '#404040', opacity: 0.6, contrast: 60, desaturate: true };
         case 'graphite':
             return { mode: 'luminosity', color: '#404040', opacity: 0.6, desaturate: true };
         case 'hyper':
-            return { mode: 'overlay', color: '#FF00FF', opacity: 0.3 };
+            return { mode: 'overlay', color: '#FF00FF', opacity: 0.1, contrast: 15 };
         case 'zoomBlur':
             return { mode: 'normal', color: '#000000', opacity: 0, zoomBlur: true };
         case 'softLight':
@@ -173,8 +173,8 @@ function adjustContrast(imageData, contrast) {
     return imageData;
 }
 
-// --- EFEITOS ESPECIAIS MELHORADOS ---
-function addGrainEffect(imageData, intensity = 0.15) {
+// --- EFEITOS GRANULADO ---
+function addGrainEffect(imageData, intensity = 0.05) {
     const data = imageData.data;
     for (let i = 0; i < data.length; i += 4) {
         if (i % 4 === 3) continue; // Pula canal alpha
@@ -198,7 +198,7 @@ function applyZoomBlur(ctx, width, height) {
     
     // Aplica blur radial
     ctx.clearRect(0, 0, width, height);
-    const layers = 8;
+    const layers = 2;
     
     for (let i = 0; i < layers; i++) {
         const scale = 1 + (i * 0.02);
@@ -218,7 +218,7 @@ function applyMotionBlur(ctx, width, height) {
     tempCanvas.width = width;
     tempCanvas.height = height;
     tempCtx.drawImage(ctx.canvas, 0, 0);
-    
+
     ctx.clearRect(0, 0, width, height);
     const distance = 15;
     
@@ -230,6 +230,7 @@ function applyMotionBlur(ctx, width, height) {
     ctx.globalAlpha = 1;
 }
 
+// --- EFEITOS PIXEL ---
 function applyPixelate(ctx, width, height) {
     const pixelSize = 3;
     const imageData = ctx.getImageData(0, 0, width, height);
